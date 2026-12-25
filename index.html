@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="es-MX"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>La posada sorpresa</title>
-<meta name="description" content="Una posada en línea para jugar entre 4.">
+<title>Navidad</title>
+<meta name="description" content="Un juego en línea para 4.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -34,7 +34,7 @@ label{display:grid;gap:5px;text-align:left;width:100%;font-size:15px}
 <svg id="picado" aria-hidden="true"></svg>
 <main>
 <section id="home">
-  <div id="hero"></div><h1>La posada sorpresa</h1>
+  <div id="hero"></div><h1>Navidad</h1>
   <form id="f" autocomplete="off">
     <label>Tu nombre<input id="nm" maxlength="14" required></label>
     <button id="enter" type="submit">Entrar a la sala</button>
@@ -106,7 +106,7 @@ const Z=()=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('W3sidCI6IC
 const GAMES=[
  {t:'Atrapa los dulces',h:'Toca los dulces. Evita el carbón.'},
  {t:'Pégale a la piñata',h:'Toca cuando pase por el centro.'},
- {t:'Luces de la posada',h:'Repite el orden de las luces.'}];
+ {t:'Luces de Navidad',h:'Repite el orden de las luces.'}];
 const cone=(a,c)=>`<g transform="rotate(${a})"><path d="M-19-38H19L0-88Z" fill="${c}"/><path d="M-13-52H13L9-62H-9Z" fill="#fff6e6"/><path d="M0-86l-7-16M0-86v-19M0-86l7-16" stroke="${c}" stroke-width="3"/></g>`;
 const pin=(n=7,p=['#ffd32e','#0fb5b0','#ff7a2f'])=>`<svg class="pin" viewBox="-108 -108 216 216" aria-hidden="true">${[...Array(n)].map((_,i)=>cone(i*360/7,p[i%3])).join('')}<circle r="45" fill="${p[1]}"/><circle r="33" fill="#fff6e6"/><circle r="22" fill="${p[2]}"/><circle r="10" fill="${p[0]}"/></svg>`;
 const farol=c=>`<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 3v9M18 12h24l8 16-8 22H18l-8-22Z" fill="${c}" stroke="#3a0a22" stroke-width="3"/><path d="M30 22c9 10 5 17 0 17s-9-7 0-17" fill="#3a0a22"/></svg>`;
@@ -164,7 +164,7 @@ function draw(){if(busy)return;if(!me.room){key='';show('home');return}
   $('start').disabled=false;$('lw').textContent=me.host?`${S.p.length} de 4 en la sala`:'Esperando a que empiece';return}
  if(S.ph==='reto'&&me.sc[S.r]==null){const g=S.r;show('pass');$('pn').textContent=`Reto ${g+1} de 3`;$('pt').textContent=GAMES[g].t;$('ph').textContent=GAMES[g].h;$('pd').innerHTML=[dulce,pin(),farol('#ffd32e')][g];return}
  if(S.ph==='reto'||S.ph==='tabla'){show('score');const done=S.ph==='tabla',sum=p=>p.sc.reduce((a,b)=>a+(b||0),0),r=[...S.p].sort((a,b)=>sum(b)-sum(a)),m=Math.max(1,...S.p.map(sum));
-  $('st').textContent=done?'Así va la posada':'¡Reto terminado!';$('ss').textContent=done?'':'Faltan: '+S.p.filter(p=>p.sc[S.r]==null).map(p=>p.name).join(', ');
+  $('st').textContent=done?'Así van':'¡Reto terminado!';$('ss').textContent=done?'':'Faltan: '+S.p.filter(p=>p.sc[S.r]==null).map(p=>p.name).join(', ');
   $('rows').innerHTML=r.map(p=>`<div class="row" style="--c:${COL[S.p.indexOf(p)]}"><div><span>${esc(p.name)}</span><span>${sum(p)}</span></div><div class="bar"><i style="width:${sum(p)/m*100}%"></i></div></div>`).join('');
   $('sgo').hidden=!me.host;$('sgo').textContent=!done?'Seguir sin esperar':S.r<2?'Siguiente reto':'Ir por las piñatas';return}
  if(S.ph==='pin'||S.ph==='ultimo'){show('pina');const u=S.ph==='ultimo',hp=Math.max(0,1-total()/S.need),n=u?0:Math.ceil(hp*7),y=S.gift===me.id;
@@ -228,7 +228,7 @@ const enter=c=>{if(!named())return;c=c.toUpperCase().trim();if(c.length!==5){$('
 $('create').onclick=()=>{if(!named())return;const gid=rid(6);Object.assign(me,blank(),{room:rid(5),host:true,gid});S={gid,ph:'lobby',r:0,k:0,need:0,gift:'',n:0,p:[]};keep();connect();tell();draw();beep(523);awake()};
 $('f').onsubmit=e=>{e.preventDefault();if(link)enter(link);else if($('code').value)enter($('code').value);else $('create').click()};
 $('join').onclick=()=>enter($('code').value);
-$('share').onclick=async()=>{const u=location.origin+location.pathname+'?sala='+me.room;try{if(navigator.share)await navigator.share({title:'La posada sorpresa',text:'¡Entra a la posada!',url:u});else{await navigator.clipboard.writeText(u);$('share').textContent='¡Link copiado!'}}catch(e){if(e.name!=='AbortError')$('lw').textContent=u}};
+$('share').onclick=async()=>{const u=location.origin+location.pathname+'?sala='+me.room;try{if(navigator.share)await navigator.share({title:'Navidad',text:'¡Entra a jugar!',url:u});else{await navigator.clipboard.writeText(u);$('share').textContent='¡Link copiado!'}}catch(e){if(e.name!=='AbortError')$('lw').textContent=u}};
 $('gift').onchange=()=>{S.gift=$('gift').value;keep()};
 $('start').onclick=()=>{if(S.p.length<2){$('lw').textContent='Falta que entren los demás.';return}if(!S.p.some(p=>p.id===S.gift)){$('lw').textContent='Elige para quién son los regalos.';return}
  if(S.p.length<4&&!$('start').dataset.ok){$('start').dataset.ok=1;$('lw').textContent=`Solo hay ${S.p.length} de 4. Toca Empezar otra vez para jugar así.`;return}S.need=S.p.length*60;set('reto')};
